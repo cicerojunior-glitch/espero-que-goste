@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensagem Especial 💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#b695c0,#dac9df);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    background:#f8f2fb;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(125,80,150,0.3);
+    max-width:550px;
+    width:90%;
+    border:2px solid #b695c0;
+    z-index:2;
+}
+
+h1{
+    color:#7d5a96;
+    margin-bottom:20px;
+}
+
+p{
+    color:#6f4c88;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #b695c0;
+    border-radius:12px;
+    font-size:16px;
+    margin-bottom:15px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#7d5a96;
+}
+
+button{
+    background:#9c7bb6;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#7d5a96;
+    transform:scale(1.05);
+}
+
+.mensagem{
+    margin-top:20px;
+    font-size:20px;
+    color:#6f4c88;
+    font-weight:bold;
+    display:none;
+    animation:aparecer 1s ease;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+.coracao{
+    position:absolute;
+    color:#9c7bb6;
+    font-size:28px;
+    animation:subir linear infinite;
+    opacity:0.8;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-100px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💜 Também um pedido de desculpas 💜</h1>
+
+    <p>Digite seu nome para descobrir se esta mensagem é para você.</p>
+
+    <input type="text" id="nome" placeholder="Digite seu nome">
+
+    <button onclick="declararAmor()">Entrar</button>
+
+    <div class="mensagem" id="mensagem"></div>
+</div>
+
+<script>
+
+function declararAmor(){
+
+    let nome = document.getElementById("nome").value.trim();
+    let msg = document.getElementById("mensagem");
+
+    msg.style.display = "block";
+
+    if(nome.toLowerCase() === "momo"){
+
+        msg.innerHTML = `
+        💜 Momo, bom não sei me espressar muito bem, so queria que você soubesse que estou disposto a reatar e voltar tudo atras, sei que cometi muitos erros mas eu nunca senti nada por uma pessoa como eu sinto por você. nunca imaginei perder alguem que eu tanto amo, sei que talvez meu esforço não faça você mudar de ideia mas eu queria dizer e pedir a ultima chance de me redimir e te fazer feliz como deveria ter feito a muito tempo acredito que nossos momentos juntos e a conexão que nos temos não pode ser apenas um acaso. bom acho que e isso!!💜 espero uma resposta sincera sua.
+        <br><br>
+        Você é muito especial pra mim. Obrigado por tudo. eu te amo!! ✨
+        <br><br>
+        <button onclick="abrirFotos()">clique aqui 💜</button>
+        `;
+
+    } else {
+        msg.innerHTML = "❌ Desculpe, você não é a pessoa certa para ler esta mensagem.";
+    }
+}
+
+// ABRIR FOTOS (VERSÃO GITHUB PAGES)
+function abrirFotos(){
+
+    let janela = window.open("", "_blank");
+
+    janela.document.write(`
+        <html>
+        <head>
+            <title>Fotos 💜</title>
+
+            <style>
+                body{
+                    margin:0;
+                    padding:20px;
+                    font-family:Arial;
+                    background:linear-gradient(135deg,#b695c0,#dac9df);
+                    text-align:center;
+                }
+
+                h1{
+                    color:#7d5a96;
+                }
+
+                .galeria{
+                    display:grid;
+                    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+                    gap:15px;
+                    margin-top:20px;
+                }
+
+                img{
+                    width:100%;
+                    height:200px;
+                    object-fit:cover;
+                    border-radius:15px;
+                    box-shadow:0 0 15px #9c7bb6;
+                    transition:0.3s;
+                }
+
+                img:hover{
+                    transform:scale(1.05);
+                }
+            </style>
+        </head>
+
+        <body>
+            <h1>💜 Nossas Fotos 💜</h1>
+
+            <div class="galeria">
+                <img src="pizza.jpeg">
+                <img src="santa rosa.jpeg">
+                <img src="harry.jpeg">
+                <img src="bicho.jpeg">
+                <img src="4.jpeg">
+                <img src="5.jpeg">
+                <img src="6.jpeg">
+                <img src="ultima.jpeg">
+            </div>
+        </body>
+        </html>
+    `);
+}
+
+// CORAÇÕES FLUTUANDO
+setInterval(() => {
+
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "💜";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), 6000);
+
+}, 250);
+
+</script>
+
+</body>
+</html>
